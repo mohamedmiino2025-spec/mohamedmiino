@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="PB/Web Images PB-02.png">
+<title>Advertising & Marketing Designs</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: 123 100% 50%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --border: 0 0% 15%;
+    --muted: 0 0% 40%;
+    --muted-foreground: 0 0% 60%;
+    --neon: hsl(123, 100%, 50%);
+}
+
+/* Global Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: lufga;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.6;
+}
+
+/* Neon Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(123,255,123,0.2) 0%, transparent 70%), 
+                radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 60%), 
+                radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 80%);
+    background-repeat: no-repeat;
+    background-size: 200px 200px, 300px 300px, 250px 250px;
+    animation: moveBackground 30s linear infinite;
+    z-index: -1;
+}
+@keyframes moveBackground {
+    0% { background-position: 0 0, 100% 50%, 50% 100%; }
+    50% { background-position: 100% 50%, 0 100%, 50% 0; }
+    100% { background-position: 0 0, 100% 50%, 50% 100%; }
+}
+
+/* Floating Neon Circles */
+#neonCircles {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: -2;
+    overflow: hidden;
+}
+.neon-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(123,255,123,0.3);
+    box-shadow: 0 0 15px rgba(123,255,123,0.6), 0 0 30px rgba(123,255,123,0.3);
+    width: 50px; height: 50px;
+    animation: floatCircle linear infinite;
+}
+.neon-circle.cyan { background: rgba(0,255,255,0.2); box-shadow: 0 0 15px rgba(0,255,255,0.5), 0 0 25px rgba(0,255,255,0.2); }
+.neon-circle.magenta { background: rgba(255,0,255,0.2); box-shadow: 0 0 15px rgba(255,0,255,0.5), 0 0 25px rgba(255,0,255,0.2); }
+@keyframes floatCircle {
+    0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity:0.2; }
+    50% { opacity:0.8; }
+    100% { transform: translateY(-100vh) translateX(50px) scale(1); opacity:0; }
+}
+
+/* HEADER – Glassmorphism */
+.minimal-header {
+    width: 100%; padding: 40px 0;
+    background: linear-gradient(135deg, hsl(var(--background)/0.4), hsl(var(--card)/0.4), hsl(var(--primary)/0.12));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-bottom: 1px solid hsl(var(--border)/0.3);
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 25px hsl(var(--primary)/0.08);
+}
+.logo-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.header-logo { width: 300px; height: auto; object-fit: contain; filter: drop-shadow(0 0 10px hsl(var(--primary)/0.4)); transition: 0.3s ease; }
+.header-logo:hover { transform: scale(1.07); filter: drop-shadow(0 0 20px hsl(var(--primary)/0.9)); }
+.underline { width: 0; height: 3px; background: hsl(var(--primary)); border-radius: 20px; animation: underlineGrow 1.6s ease forwards 0.3s; box-shadow: 0 0 12px hsl(var(--primary)/0.7);}
+@keyframes underlineGrow { 0% { width: 0; opacity: 0;} 30% { opacity: 1;} 100% { width: 200px; opacity: 1;} }
+
+/* Portfolio Section */
+.portfolio-section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+.portfolio-title { text-align: center; font-size: 3.2rem; font-weight: bolder; margin-bottom: 2rem; color: hsl(var(--primary)); text-shadow: 0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)); }
+
+/* Categories */
+.portfolio-categories { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.category-btn { padding: 0.5rem 1rem; border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--card)); cursor: pointer; transition: all 0.3s ease; color: hsl(var(--foreground)); text-shadow: 0 0 2px hsl(var(--neon)); }
+.category-btn:hover, .category-btn.active { color:#000 !important; background:hsl(var(--primary)); box-shadow:0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)),0 0 40px hsl(var(--neon)); transform:scale(1.05); }
+
+/* Portfolio Grid & Cards */
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; }
+.portfolio-card { background:hsl(var(--card)); border-radius:12px; overflow:hidden; position:relative; cursor:pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border:1px solid hsl(var(--border)); }
+.portfolio-card img { width:100%; height:auto; display:block; object-fit:contain; border-radius:12px 12px 0 0; transition: transform 0.3s ease; }
+.portfolio-card:hover { transform: translateY(-4px); box-shadow:0 0 3px #00ff0d,0 0 9px #00ff0d,0 0 3px rgba(0,255,13,0.06); border:1px solid hsl(var(--primary)); }
+.portfolio-card-content { padding:1rem; }
+.portfolio-card-content h3 { font-size:1.2rem; margin-bottom:0.3rem; color:hsl(var(--neon)); text-shadow:0 0 3px hsl(var(--neon)),0 0 6px hsl(var(--neon)); transition: all 0.3s ease; }
+.portfolio-card:hover .portfolio-card-content h3 { color:hsl(var(--primary)); text-shadow:0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)); }
+.portfolio-card-content p, .portfolio-card-content span { font-size:0.9rem; color:hsl(var(--muted-foreground)); transition: all 0.3s ease; }
+.portfolio-card:hover .portfolio-card-content p, .portfolio-card:hover .portfolio-card-content span { color:hsl(var(--foreground)); text-shadow:0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)); }
+
+/* Modal */
+/* Modal – fullscreen clean */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden; /* no scroll */
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.modal-info {
+    margin-top: 1rem;
+    text-align: center;
+    color: hsl(var(--foreground));
+}
+
+/* Arrows – only visible on hover */
+.modal:hover .modal-nav {
+    opacity: 1;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: hsl(var(--neon));
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    opacity: 0; /* initially hidden */
+    z-index: 1000;
+}
+
+.modal-prev { left: 15px; }
+.modal-next { right: 15px; }
+
+.modal-nav:hover {
+    background: rgba(0,0,0,0.3);
+    transform: translateY(-50%) scale(1.2);
+    text-shadow: 0 0 10px hsl(var(--neon));
+}
+
+/* Close button */
+.close-modal {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: hsl(var(--foreground));
+}
+.close-modal:hover {
+    color: hsl(var(--primary));
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .portfolio-card img { height:180px; }
+    .modal-content img { max-height:50vh; }
+}
+@media(max-width:480px){
+    .portfolio-title { font-size:2rem; }
+    .modal-content img { max-height:40vh; }
+}
+</style>
+</head>
+<body>
+
+<div id="neonCircles"></div>
+
+<header class="minimal-header">
+    <div class="logo-wrapper">
+        <img src="PB/Web Images PB-04.png" alt="Logo" class="header-logo">
+        <span class="underline"></span>
+    </div>
+</header>
+<section class="portfolio-section">
+<section class="portfolio-section">
+    <h1 class="portfolio-title" style="font-family:lufga; font-weight:700;">
+    Advertising, Marketing & Social Media <br> Design
+<span style="color:white;">Projects</span>
+</h1>    
+    <div class="portfolio-categories">
+        <button class="category-btn active" data-category="all" style="font-family: lufga;">All</button>
+        <button class="category-btn" data-category="Social Media Post Designs" style="font-family: lufga;"> Social Media Post Designs</button>
+        <button class="category-btn" data-category="Flyers" style="font-family: lufga;"> Flyers </button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Thumbnails </button>
+        
+
+    </div>
+    
+    <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Sample cards -->
+           <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-01.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Hajj and Umrah SOcial Media POst Design</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-03.png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Social Media Post Design</h3>
+                <p>Hajj and Umrah SOcial Media POst Design</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-02.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Hajj and Umrah SOcial Media POst Design</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FFU RAMADAN MUBARAK.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Celebration POster</p>
+                <span>Client: FFU.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Hogaamiye Qabyo-tire.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Poster</h3>
+                <p>Politician Celebrates on Ramadan Mubarak Poster</p>
+                <span>Client: Qabyotire (Leader of Kaah Party).</span>
+            </div>
+        </div>
+              <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Fafa Publ.-08.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Ramadan Mubarak and Discount notice poster</p>
+                <span>Client: Fafa Publishing </span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Fafa Publ.-11.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Post Design</p>
+                <span>Client: Fafa Publishing</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-04.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Testimonial Social Media Poster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-07.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p> Miqat Social Media Poster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/WXG&AD JSL.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p></p>
+                <span>Client: Ministry of Parliamentary Relations and Constitutional Affairs of the Republic of Somaliland.
+</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/ViralWorks.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Social Media Poster</p>
+                <span>Client: ViralWorks.</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-08.png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Social Media Post Design</h3>
+                <p>Award Winner Social Media Poster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Fafa Publ.-09.png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Post Design</p>
+                <span>Client: Fafa Publishing</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-10.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Notice Social Media Poster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/R Somali TV.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Social Media Poster</p>
+                <span>Client: R Soamli TV</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Xil.png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Ramadan Mubarak Social Media Poster</h3>
+                <span>Client: Dholayare (Parliament Candidate)</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Fafa Publ.-06.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media POst Design</h3>
+                <p>Coming Soon Poster</p>
+                <span>Client: Fafa Publishing</span>
+            </div>
+        </div>
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-11.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Ads Social Media Poster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Wasiir Ku-Xigeenka.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p></p>
+                <span>Client: Ministry of Parliamentary Relations and Constitutional Affairs of the Republic of Somaliland.
+</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-12.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Post Design</p>
+                <span>Client: Fafa Publishing</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL 24.01-13.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Post Design</p>
+                <span>Client: Fafa Publishing</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Agaasimaha.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p></p>
+                <span>Client: Ministry of Parliamentary Relations and Constitutional Affairs of the Republic of Somaliland.
+</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Layla.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                 <h3>Ramadan Mubarak Social Media Poster</h3>
+                <span>Client: Dholayare (Parliament Candidate)</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/HADRAAWI RAMADAN MUBARAK.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Celebration POster</p>
+                <span>Client: Hadraawi Organization.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/Mega Plaza.png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Celebration POster</p>
+                <span>Client: MegaPLaza Restaurant</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA RAMADAN MUBARAK.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Mubarak Social Media Poster</h3>
+                <p>Ramadan Mubarak Celebration POster</p>
+                <span>Client: FAFA Travel and Hajj </span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/ختم القرآن الكريم في جلسة واحده-01.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Complete Quran with One Chair</p>
+                <span>Client: Rawda Islamic Org.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/FAFA TRAVEL END -01.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Family Umrah Poster</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/LAST DESIGNS FAFA TRAVEL-15.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Poster</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/LAST DESIGNS FAFA TRAVEL-18.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Social Media Poster Poster</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/LAST DESIGNS FAFA TRAVEL-17.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Parent Umrah Poster</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/LAST DESIGNS FAFA TRAVEL-16.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Jumma Mubarak Poster</p>
+                <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="advertimagespart2/CNTV.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Social Media Post Design</h3>
+                <p>Ramadan Mubarak Celebration</p>
+                <span>Client: Central Network TV</span>
+            </div>
+        </div>
+         
+  
+
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/OGF DesignSs-02.png" alt="Project 1">
+            <div class="portfolio-card-content">
+                <h3>Post Design</h3>
+                <p>Osman Gelleh Farah University</p>
+                <span>Client: OGF.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/OGF Designs-01.png" alt="Project 2">
+            <div class="portfolio-card-content">
+                <h3>Post Design</h3>
+                <p>Osman Gelleh Farah University</p>
+                <span>Client: OGF.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/hadraawi footer-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>50% Scholarship Poster</h3>
+                <p>Big Oppurtunity Scholarship Social Media Post Design</p>
+                <span>Client: Hadraawi Organization.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FAFA DESIGNS-05.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Jumma Mubarak</h3>
+                <p>Jumma Mubarak Social Media Post Design.</p>
+                <span>Client: FAFA Travel.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Poster231.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Muxaadaro Post</h3>
+                <p>Sh Nasiiba's Social Media Post Design.</p>
+                <span>Client: Noradin Schools.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Sh Mustafe_.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Muxaadaro Post</h3>
+                <p>Sheikh Mustafe Xaaji Ismail Harun.</p>
+                <span>Client: Masjid Madiina.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/b5c6dda6-0ecf-489a-9280-ea6fe1d85e24.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Panel Poster</h3>
+                <p>Topic Social Media Post Design.</p>
+                <span>Client: Simam Schools.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Timocadde Uni. -01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Poster
+                </h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: Tima-ade Univeristy.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Viral03-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Jumma Poster</h3>
+                <p>Jumma Mubarak SM Poster.</p>
+                <span>Client: ViralWorks.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Still Open-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Notice Poster</h3>
+                <p>Registration Still Open.</p>
+                <span>Client: Frantz Fanon University.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Eid-Ul-Fitr-Banner-23.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Qaybotire Eid Poster</h3>
+                <p>Eid Ceremony SM Poster.</p>
+                <span>Client: Kaah Party.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Xildhibaan Dhoolayare-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Qaybotire Eid Poster</h3>
+                <p>Eid Ceremony SM Poster.</p>
+                <span>Client: Kaah Party.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/BK.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>BK's Poster</h3>
+                <p>Back to the Music Poster.</p>
+                <span>Client: Sudio.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Faaiz College-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Critical Thinking Poster</h3>
+                <p>Course Notice SM POster.</p>
+                <span>Client: Faaiz College.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Design">
+            <img src="Advertising Images/JBL 1.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Sound Speaker Poster</h3>
+                <p>SUper Sale SM Poster.</p>
+                <span>Client: JBL.</span>
+            </div>
+        </div>
+
+<div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Burger Flyer Design</h3>
+                <p>Delicious Burger Design</p>
+                <span>Client: Burger King.</span>
+            </div>
+        </div>
+<div class="portfolio-card" data-category="Social Media Post Design">
+            <img src="Recent Designs/Fafa Travel Jan (Part 2)-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Sound Speaker Poster</h3>
+                <p>SUper Sale SM Poster.</p>
+                <span>Client: JBL.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Design">
+            <img src="Recent Designs/Fafa Travel Jan (Part 2)-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Sound Speaker Poster</h3>
+                <p>SUper Sale SM Poster.</p>
+                <span>Client: JBL.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Design">
+            <img src="Recent Designs/FAFA TRAVEL JAN-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Sound Speaker Poster</h3>
+                <p>SUper Sale SM Poster.</p>
+                <span>Client: JBL.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Design">
+            <img src="Recent Designs/FAFA WEEK 1 JAN-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Sound Speaker Poster</h3>
+                <p>SUper Sale SM Poster.</p>
+                <span>Client: JBL.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Recent Designs/www1 copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Flyer Design</h3>
+                <p>Notice Master Pragrams in FFU</p>
+                <span>Client:Frantz Fanon Uni...</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Recent Designs/www2.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Flyer Design</h3>
+                <p>Notice Master Pragrams in FFU</p>
+                <span>Client:Frantz Fanon Uni...</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Recent Designs/www3.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Flyer Design</h3>
+                <p>Notice Master Pragrams in FFU</p>
+                <span>Client:Frantz Fanon Uni...</span>
+            </div>
+        </div>
+
+         <div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Burger Flyer Design</h3>
+                <p>Delicious Burger Design</p>
+                <span>Client: Burger King.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/0001.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Property Design</h3>
+                <p>Aragsan Village SM Post Design.</p>
+                <span>Client: Aragsan Real Estate.</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/ViralWorks oo aqoonsatay Somaliland.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Property Design</h3>
+                <p>Aragsan Village SM Post Design.</p>
+                <span>Client: Aragsan Real Estate.</span>
+            </div>
+        </div>
+
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/3ccfd6d8-6a54-47d5-bc78-c2169684f840[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Ads Design</h3>
+                <p>Boost SM Poster .</p>
+                <span>Client: Digital Agency.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/8d093143-4aa4-4533-96b4-8ea8ada56e97.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Electronic Poster</h3>
+                <p>A sample modern and clean design.</p>
+                <span>Client: Inc.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Design No-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+              <h3>Home Design</h3>
+                <p>A sample modern and clean design.</p>
+                <span>Client: Inc.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/DFD.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Eid Poster</h3>
+                <p>Parliament Candidate, Khadar Dhola-yare.</p>
+                <span>Client: Khadar Dholayare.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/DIgital Sponsor-03 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Picnic B Cake</h3>
+                <p>Garowe Business Picnic Psters.</p>
+                <span>Client: BrandHub.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/e37e4fb9-27c1-4c38-9bbf-7a8875a6dc43[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Ramadan Poster</h3>
+                <p>Ramadan Social Media Design.</p>
+                <span>Client: Mine.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Entry Exam-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Notice Poster</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client:FF University</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/image.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Alert Poster</h3>
+                <p>Alert Social Media Poster.</p>
+                <span>Client: FAFA-Travel.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FFU P-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Poster</h3>
+                <p>Education Social Media Poster.</p>
+                <span>Client: FFU.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Recent Designs/Wedding-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Engagement Poster</h3>
+                <p>Happy Engagement Flyer design</p>
+                <span>Client:Groom Ibrahim.</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Xildhibaan Dhola-yare 2026-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Happy New Year</h3>
+                <p>2026 Happy New year Ceremony.</p>
+                <span>Client: Kaah Party.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Ibnuس Mشسascuud Designs-01-02-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Congratulation Design</h3>
+                <p>COngrats SM Post Design.</p>
+                <span>Client: Ibnu Mas'ud School.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Ibnu Mascuud Designسs-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Congratulation Design</h3>
+                <p>COngrats SM Post Design.</p>
+                <span>Client: Ibnu Mas'ud School.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/OGF DesignSs-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Design</h3>
+                <p>Notice SM Post Design.</p>
+                <span>Client: OGF University.</span>
+            </div>
+        </div>
+
+<div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Crash Program Admission-04.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Design</h3>
+                <p>Notice SM Post Design.</p>
+                <span>Client: FF University.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Crash Program Admission-03.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Design</h3>
+                <p>Notice SM Post Design.</p>
+                <span>Client: FF University.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Crash Program Admission-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Design</h3>
+                <p>Notice SM Post Design.</p>
+                <span>Client: FF University.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Crash Program Admission-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Design</h3>
+                <p>Notice SM Post Design.</p>
+                <span>Client: FF University.</span>
+            </div>
+        </div>
+
+
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Happy New Year-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Happy New year</h3>
+                <p>Happy New year Poster.</p>
+                <span>Client: Mine.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/food_banner_15.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Food Poster</h3>
+                <p>A Sample Clean Desing.</p>
+                <span>Client: Portfolio.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Food 02 SMP-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                 <h3>Food Poster</h3>
+                <p>A Sample Clean Desing.</p>
+                <span>Client: Portfolio.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FFU P.Graduate Designs -01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Notice Poster</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client:FF University</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FAFA DESIGNS [Recovered]-05.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                 <h3>Ads Poster</h3>
+                <p>Alert Social Media Poster.</p>
+                <span>Client: FAFA-Travel.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FAFA DESIGNS-03.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                 <h3>Ads Poster</h3>
+                <p>Alert Social Media Poster.</p>
+                <span>Client: FAFA-Travel.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FFU P-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                  <h3>SOcial Poster</h3>
+                <p>Alert Social Media Poster.</p>
+                <span>Client: Frantz Fanon.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Food -01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Food Poster</h3>
+                <p>A Sample Clean Desing.</p>
+                <span>Client: Portfolio.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Faaiz College. 01png-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> College Poster</h3>
+                <p>Sample and Clean Design</p>
+                <span>Client: Faaiz College.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-03 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>Mobile Detailing Poster.</p>
+                <span>Client: Expert Mobile Detailing.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/expert 1 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>Mobile Detailing Poster.</p>
+                <span>Client: Expert Mobile Detailing.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/001.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Care Poster</h3>
+                <p>Eye-catching social media poster.</p>
+                <span>Client: Bilan Cosmetics.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/3ccfd6d8-6a54-47d5-bc78-c2169684f840[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Ads Poster</h3>
+                <p>DIgital MArketing Poster.</p>
+                <span>Client: Mine.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/e88642a1-f168-4ee4-9bb5-e5ef9ae98fff.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Travel Poster</h3>
+                <p>Destination SM Poster.</p>
+                <span>Client: Dhulmare Tourism.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Ibnuس Mشسascuud Designs-01-02-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Congratulation Design</h3>
+                <p>COngrats SM Post Design.</p>
+                <span>Client: Ibnu Mas'ud School.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Musharax Abdirahiim-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Politician Posters</h3>
+                <p>Parliament Candidate.</p>
+                <span>Client: MP Candidate.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Home Social Media-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Poster</h3>
+                <p>Social Media POster</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div>
+
+          <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Home Social Media-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Poster</h3>
+                <p>Social Media POster</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Recent Designs/Ardayda Jaamacadaha-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Poster</h3>
+                <p>Notice SOcial Media Post.</p>
+                <span>Client: Frantz Fanon University .</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/FAFA DESIGNS [Recovered]-05.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Ads Design</h3>
+                <p>Simple and Clean Poster</p>
+                <span>Client: FAFA-Travel.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Design No-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Real Estate</h3>
+                <p>Social Media Poster.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div>
+         <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/e193232c-76d9-4c9b-9450-25b2140174f8[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate</h3>
+                <p>Social Media Poster.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div> <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Tourism-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Tourism Poster</h3>
+                <p>Beautiful Design.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Sheikh Naziiba-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Muxaadaro Poster</h3>
+                <p>Sh Nasiiba's Designs.</p>
+                <span>Client: Sh Nasiiba.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/Timocadde Uni. -01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Flyer</h3>
+                <p>Flyer.</p>
+                <span>Client: Timo-ade University.</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Recent Designs/Department of Den......png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Education Flyer</h3>
+                <p>Flyer.</p>
+                <span>Client: Timo-ade University.</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Viral03-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Jumma Design</h3>
+                <p>Social Media Post.</p>
+                <span>Client: ViralWorks.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expert-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Expert Designs</h3>
+                <p>Social Media Ads Posts.</p>
+                <span>Client: Expert Detailing.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Eid Mubak Hadraw.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Eid Poster</h3>
+                <p>Social Media Poster.</p>
+                <span>Client: Hadrawi Organization.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/b659e711-fea7-4333-a103-3f54649d50a2.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Travel Design</h3>
+                <p>Destination Social Media Post.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/Daarul Khayr Social Media post-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Islamic Notice</h3>
+                <p>A Beautiful Flyer.</p>
+                <span>Client: Daarul-khayr.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/001.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Care Poster</h3>
+                <p>Simple SM Post Design.</p>
+                <span>Client: Bilan Cosmetics.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/d6d563bd-c790-4e14-89d7-8f59483c1655.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Food Designs</h3>
+                <p>Food Social Media Post.</p>
+                <span>Client: Eman Restaurant.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/eefc9a80-e343-4fc8-a2e8-d21ac7ea389f.png" alt="Project 3">
+            <div class="portfolio-card-content">
+              <h3>Travel Design</h3>
+                <p>Destination Social Media Post.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/e88642a1-f168-4ee4-9bb5-e5ef9ae98fff.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Travel Design</h3>
+                <p>Destination Social Media Post.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expert-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div>
+
+
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Viral03-01.png ">
+            <div class="portfolio-card-content">
+                <h3>Hirig Poster </h3>
+                <p>Social Media Poster</p>
+                <span>Client: ViralWorks.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Viral 02-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Ads Poster</h3>
+                <p>Social Media Poster</p>
+                <span>Client: ViralWorks.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/travel_social_media_banner_01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Travel Design</h3>
+                <p>Destination Social Media Post.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Tourism Agency -01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                 <h3>Travel Design</h3>
+                <p>Destination Social Media Post.</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Timocadde Uni. -01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Timo-adde University</h3>
+                <p>Social Media Poster</p>
+                <span>Client: Timo-ade Uni..</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Design </h3>
+                <p>Ice Cream FLyer design</p>
+                <span>Client: BN Cream.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/03.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Design </h3>
+                <p>Ice Cream Flyer Design</p>
+                <span>Client: BN Cream.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/36c801eb-869c-4f7e-a6a3-68246c1fcc02[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Designs</h3>
+                <p>Social Media Poster.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/047fa91c-7c8b-478e-9fca-f5adc4092cee.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Designs</h3>
+                <p>Social Media Post Designs.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/77a23f59-4b63-477b-b012-6fe04a5ae4ae[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Portfolio FLyer</h3>
+                <p>Simple Portfolio for me.</p>
+                <span>Client: Me.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expert-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/562_creative_social_media_instagram_post_flyer.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Session Design</h3>
+                <p>Social Media POst Design.</p>
+                <span>Client: Hadrawi Organization</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/565.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Designs</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/42328d83-173b-4d8b-bea5-e8c3c44b7aea.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/Admission_Open[1]-12 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Flyer Design</h3>
+                <p>All-one-courses about FFU.</p>
+                <span>Client: Frantz Fanon.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-02 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+              <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expert-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+         <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-06 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-05 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-04 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Design No. 2png-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Watch Design</h3>
+                <p>Simple and Clean.</p>
+                <span>Client: Smart Styles.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/047fa91c-7c8b-478e-9fca-f5adc4092cee.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                   <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Expeqrt-02 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>CAr Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Entry Exam-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Notice Design</h3>
+                <p>Social Media Post Design</p>
+                <span>Client: Frantz Fanon.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/DIgital Sponsor-01 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Garowe Picnic</h3>
+                <p>Business Picnic cake .</p>
+                <span>Client: BrandHub.</span>
+            </div>
+        </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/Design No-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+              <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+            </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Real Estate Social Media Post.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div>
+            </div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Real Estate Instgram Post 001-01.jpg" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Real Estate 01-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Part 03-03.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Part 03-02.png" alt="Project 3">
+            <div class="portfolio-card-content">
+          <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="images/Part 03-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+            <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Flyers">
+            <img src="Advertising Images/N .png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Arab and Nashaad Wedding</h3>
+                <p>Flyer wedding of Abdirizak and Najma</p>
+                <span>Client: Najma Nashaad.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/b659e711-fea7-4333-a103-3f54649d50a2.png" alt="Project 3">
+            <div class="portfolio-card-content">
+               <h3>Travel Designs</h3>
+                <p>Social Media Post Designs</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/e88642a1-f168-4ee4-9bb5-e5ef9ae98fff.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Travel Designs</h3>
+                <p>Social Media Post Designs</p>
+                <span>Client: Dhulmar Tourism.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/36c801eb-869c-4f7e-a6a3-68246c1fcc02[1].png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Real Estate Design</h3>
+                <p>Social Media Post Design.</p>
+                <span>Client: East Real LTD.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/0001.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Aragsan Village</h3>
+                <p>Simple and Clean Design.</p>
+                <span>Client: Aragsan Real Estate.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/d6d563bd-c790-4e14-89d7-8f59483c1655.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3>Food Designs</h3>
+                <p>Food Social Media Post .</p>
+                <span>Client: Eman Reataurant.</span>
+            </div></div><div class="portfolio-card" data-category="Social Media Post Designs">
+            <img src="Advertising Images/expert 1 - Copy.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Expert Designs</h3>
+                <p>Car Detailing SM Posts.</p>
+                <span>Client: Expert Mobile.</span>
+            </div>
+            <div class="portfolio-card" data-category="Flyers">
+            <img src="images/Sh Mohamed Karie Xafidahullaah-01.png" alt="Project 3">
+            <div class="portfolio-card-content">
+                <h3> Muxadaro Flyer</h3>
+                <p>Sheikh Mohamed Kariye.</p>
+                <span>Client: Sh Kaarie.</span>
+            </div>
+            
+            
+        </div>
+        
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <span class="modal-nav modal-prev" id="prevProject">&#10094;</span>
+        <span class="modal-nav modal-next" id="nextProject">&#10095;</span>
+        <img src="" alt="Project Image" id="modalImg">
+        <h3 id="modalTitle">Project Title</h3>
+        <p id="modalDesc">Project description...</p>
+        <span id="modalClient">Client: ...</span>
+    </div>
+</div>
+
+<script>
+// Floating neon circles
+const neonContainer = document.getElementById('neonCircles');
+const colors = ['green','cyan','magenta'];
+for(let i=0;i<20;i++){
+    const circle=document.createElement('div');
+    circle.classList.add('neon-circle');
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    if(color!=='green') circle.classList.add(color);
+    const size=Math.random()*60+20;
+    circle.style.width=`${size}px`;
+    circle.style.height=`${size}px`;
+    circle.style.left=`${Math.random()*100}%`;
+    circle.style.animationDuration=`${Math.random()*20+20}s`;
+    circle.style.animationDelay=`${Math.random()*10}s`;
+    neonContainer.appendChild(circle);
+}
+
+// Category filter
+const categoryButtons=document.querySelectorAll('.category-btn');
+const portfolioCards=document.querySelectorAll('.portfolio-card');
+
+categoryButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        categoryButtons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const category=btn.getAttribute('data-category');
+        portfolioCards.forEach(card=>{
+            if(category==='all'||card.getAttribute('data-category')===category){
+                card.style.display='block';
+                card.style.opacity=0;
+                setTimeout(()=>{ card.style.opacity=1; },50);
+            } else card.style.display='none';
+        });
+    });
+});
+
+// Modal
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+const modalTitle=document.getElementById('modalTitle');
+const modalDesc=document.getElementById('modalDesc');
+const modalClient=document.getElementById('modalClient');
+const closeModal=document.getElementById('closeModal');
+const prevProject=document.getElementById('prevProject');
+const nextProject=document.getElementById('nextProject');
+
+let currentIndex=0;
+let visibleCards=Array.from(portfolioCards);
+
+function openModal(index){
+    const card=visibleCards[index];
+    modalImg.src=card.querySelector('img').src;
+    modalTitle.textContent=card.querySelector('h3').textContent;
+    modalDesc.textContent=card.querySelector('p').textContent;
+    modalClient.textContent=card.querySelector('span').textContent;
+    modal.classList.add('active');
+    currentIndex=index;
+}
+
+portfolioCards.forEach((card,index)=>{
+    card.addEventListener('click',()=>{
+        const activeCategory=document.querySelector('.category-btn.active').getAttribute('data-category');
+        visibleCards=Array.from(portfolioCards).filter(c=>activeCategory==='all'||c.getAttribute('data-category')===activeCategory);
+        const newIndex=visibleCards.indexOf(card);
+        openModal(newIndex);
+    });
+});
+
+closeModal.addEventListener('click',()=>modal.classList.remove('active'));
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('active'); });
+
+prevProject.addEventListener('click',()=>{ currentIndex=(currentIndex-1+visibleCards.length)%visibleCards.length; openModal(currentIndex); });
+nextProject.addEventListener('click',()=>{ currentIndex=(currentIndex+1)%visibleCards.length; openModal(currentIndex); });
+
+
+// keyboard navigation
+document.addEventListener('keydown', (e)=>{
+    if(!modal.classList.contains('active')) return;
+    if(e.key==='ArrowLeft') prevProject.click();
+    if(e.key==='ArrowRight') nextProject.click();
+    if(e.key==='Escape') closeModal.click();
+});
+
+</script>
+  <!-- Neon Cursor -->
+<div id="neon-dot" style="
+position:fixed;
+top:0;
+left:0;
+width:8px;
+height:8px;
+background:#00ff0d;
+border-radius:50%;
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+box-shadow:0 0 6px #00ff0d,0 0 12px #00ff0d,0 0 20px #00ff0d;
+"></div>
+
+<div id="neon-shadow" style="
+position:fixed;
+top:0;
+left:0;
+width:30px;
+height:30px;
+background:rgba(0,255,13,0.25);
+border-radius:50%;
+filter:blur(6px);
+pointer-events:none;
+z-index:9998;
+transform:translate(-50%,-50%);
+"></div>
+
+<script>
+const dot = document.getElementById('neon-dot');
+const shadow = document.getElementById('neon-shadow');
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let shadowX = mouseX;
+let shadowY = mouseY;
+
+document.body.style.cursor = "none";
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animate() {
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+
+    shadowX += (mouseX - shadowX) * 0.08;
+    shadowY += (mouseY - shadowY) * 0.08;
+
+    shadow.style.left = shadowX + "px";
+    shadow.style.top = shadowY + "px";
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>

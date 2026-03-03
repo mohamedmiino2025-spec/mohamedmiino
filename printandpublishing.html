@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="PB/Web Images PB-02.png">
+<title>Print and Publications Designs</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: 123 100% 50%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --border: 0 0% 15%;
+    --muted: 0 0% 40%;
+    --muted-foreground: 0 0% 60%;
+    --neon: hsl(123, 100%, 50%);
+}
+
+/* Global Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    line-height: 1.6;
+}
+
+/* Neon Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(123,255,123,0.2) 0%, transparent 70%), 
+                radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 60%), 
+                radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 80%);
+    background-repeat: no-repeat;
+    background-size: 200px 200px, 300px 300px, 250px 250px;
+    animation: moveBackground 30s linear infinite;
+    z-index: -1;
+}
+@keyframes moveBackground {
+    0% { background-position: 0 0, 100% 50%, 50% 100%; }
+    50% { background-position: 100% 50%, 0 100%, 50% 0; }
+    100% { background-position: 0 0, 100% 50%, 50% 100%; }
+}
+
+/* Floating Neon Circles */
+#neonCircles {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: -2;
+    overflow: hidden;
+}
+.neon-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(123,255,123,0.3);
+    box-shadow: 0 0 15px rgba(123,255,123,0.6), 0 0 30px rgba(123,255,123,0.3);
+    width: 50px; height: 50px;
+    animation: floatCircle linear infinite;
+}
+.neon-circle.cyan { background: rgba(0,255,255,0.2); box-shadow: 0 0 15px rgba(0,255,255,0.5), 0 0 25px rgba(0,255,255,0.2); }
+.neon-circle.magenta { background: rgba(255,0,255,0.2); box-shadow: 0 0 15px rgba(255,0,255,0.5), 0 0 25px rgba(255,0,255,0.2); }
+@keyframes floatCircle {
+    0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity:0.2; }
+    50% { opacity:0.8; }
+    100% { transform: translateY(-100vh) translateX(50px) scale(1); opacity:0; }
+}
+
+/* HEADER – Glassmorphism */
+.minimal-header {
+    width: 100%; padding: 40px 0;
+    background: linear-gradient(135deg, hsl(var(--background)/0.4), hsl(var(--card)/0.4), hsl(var(--primary)/0.12));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-bottom: 1px solid hsl(var(--border)/0.3);
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 25px hsl(var(--primary)/0.08);
+}
+.logo-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.header-logo { width: 300px; height: auto; object-fit: contain; filter: drop-shadow(0 0 10px hsl(var(--primary)/0.4)); transition: 0.3s ease; }
+.header-logo:hover { transform: scale(1.07); filter: drop-shadow(0 0 20px hsl(var(--primary)/0.9)); }
+.underline { width: 0; height: 3px; background: hsl(var(--primary)); border-radius: 20px; animation: underlineGrow 1.6s ease forwards 0.3s; box-shadow: 0 0 12px hsl(var(--primary)/0.7);}
+@keyframes underlineGrow { 0% { width: 0; opacity: 0;} 30% { opacity: 1;} 100% { width: 200px; opacity: 1;} }
+
+/* Portfolio Section */
+.portfolio-section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+.portfolio-title { text-align: center; font-size: 3.2rem; font-weight: bolder; margin-bottom: 2rem; color: hsl(var(--primary)); text-shadow: 0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)); }
+
+/* Categories */
+.portfolio-categories { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.category-btn { padding: 0.5rem 1rem; border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--card)); cursor: pointer; transition: all 0.3s ease; color: hsl(var(--foreground)); text-shadow: 0 0 2px hsl(var(--neon)); }
+.category-btn:hover, .category-btn.active { color:#000 !important; background:hsl(var(--primary)); box-shadow:0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)),0 0 40px hsl(var(--neon)); transform:scale(1.05); }
+
+/* Portfolio Grid & Cards */
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; }
+.portfolio-card { background:hsl(var(--card)); border-radius:12px; overflow:hidden; position:relative; cursor:pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; border:1px solid hsl(var(--border)); }
+.portfolio-card img { width:100%; height:auto; display:block; object-fit:contain; border-radius:12px 12px 0 0; transition: transform 0.3s ease; }
+.portfolio-card:hover { transform: translateY(-4px); box-shadow:0 0 3px #00ff0d,0 0 9px #00ff0d,0 0 3px rgba(0,255,13,0.06); border:1px solid hsl(var(--primary)); }
+.portfolio-card-content { padding:1rem; }
+.portfolio-card-content h3 { font-size:1.2rem; margin-bottom:0.3rem; color:hsl(var(--neon)); text-shadow:0 0 3px hsl(var(--neon)),0 0 6px hsl(var(--neon)); transition: all 0.3s ease; }
+.portfolio-card:hover .portfolio-card-content h3 { color:hsl(var(--primary)); text-shadow:0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)),0 0 20px hsl(var(--neon)); }
+.portfolio-card-content p, .portfolio-card-content span { font-size:0.9rem; color:hsl(var(--muted-foreground)); transition: all 0.3s ease; }
+.portfolio-card:hover .portfolio-card-content p, .portfolio-card:hover .portfolio-card-content span { color:hsl(var(--foreground)); text-shadow:0 0 5px hsl(var(--neon)),0 0 10px hsl(var(--neon)); }
+
+/* Modal */
+/* Modal – fullscreen clean */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden; /* no scroll */
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.modal-info {
+    margin-top: 1rem;
+    text-align: center;
+    color: hsl(var(--foreground));
+}
+
+/* Arrows – only visible on hover */
+.modal:hover .modal-nav {
+    opacity: 1;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: hsl(var(--neon));
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    opacity: 0; /* initially hidden */
+    z-index: 1000;
+}
+
+.modal-prev { left: 15px; }
+.modal-next { right: 15px; }
+
+.modal-nav:hover {
+    background: rgba(0,0,0,0.3);
+    transform: translateY(-50%) scale(1.2);
+    text-shadow: 0 0 10px hsl(var(--neon));
+}
+
+/* Close button */
+.close-modal {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: hsl(var(--foreground));
+}
+.close-modal:hover {
+    color: hsl(var(--primary));
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .portfolio-card img { height:180px; }
+    .modal-content img { max-height:50vh; }
+}
+@media(max-width:480px){
+    .portfolio-title { font-size:2rem; }
+    .modal-content img { max-height:40vh; }
+}
+</style>
+</head>
+<body>
+
+<div id="neonCircles"></div>
+
+<header class="minimal-header">
+    <div class="logo-wrapper">
+        <img src="PB/Web Images PB-04.png" alt="Logo" class="header-logo">
+        <span class="underline"></span>
+    </div>
+</header>
+
+<section class="portfolio-section">
+<section class="portfolio-section">
+    <h1 class="portfolio-title" style="font-family:lufga; font-weight:700;">
+   Print and Publication  <br> Design 
+    <span style="color:white;">Projects</span>
+</h1>    
+    <div class="portfolio-categories">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Cards</button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Brochures</button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Books and Company Profile</button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Menu</button>
+        <button class="category-btn" data-category="logos" style="font-family: lufga;"> Others</button>
+
+
+    </div>
+     <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Sample cards -->
+        <div class="portfolio-card" data-category="complete-brand-identity">
+            <img src="Printimages/Free_ID_Card_Mockup[1].png" alt="Project 1">
+            <div class="portfolio-card-content">
+               <h3>Hajj ID Card</h3>
+    <p> I Created the identity card for a Hajj.</p>
+    <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="visual-identity">
+            <img src="Printimages/asd.png" alt="Project 2">
+            <div class="portfolio-card-content">
+                <h3> Scraf designing</h3>
+    <p>Campaign scarf for Kulmiye Party.</p>
+    <span>Client: Kulmiye</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Logos">
+            <img src="Printimages/1657.png" alt="Project 2">
+            <div class="portfolio-card-content">
+                <h3> Roll Up banner Design</h3>
+    <p>Roll up banner design for Islamic Academy.</p>
+    <span>Client: Markas Ibn Mas'ud</span>
+            </div>
+        </div>
+        <div class="portfolio-card" data-category="Logos">
+            <img src="Printimages/1657 copy.jpg" alt="Project 2">
+            <div class="portfolio-card-content">
+             <h3> Roll Up banner Design</h3>
+    <p>Roll up banner design for Travel Agency.</p>
+    <span>Client: FAFA Travel and Hajj</span>
+            </div>
+        </div>
+
+        <div class="portfolio-card" data-category="Logos">
+            <img src="Printimages/7628218[1].png" alt="Project 2">
+            <div class="portfolio-card-content">
+                <h3>Certificate of Appreciation</h3>
+    <p>Appreciation of Kaah Party Chairman.</p>
+    <span>Client:Kaah Party</span>
+            </div>
+        </div>
+
+        
+     </div>
+    
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <span class="modal-nav modal-prev" id="prevProject">&#10094;</span>
+        <span class="modal-nav modal-next" id="nextProject">&#10095;</span>
+        <img src="" alt="Project Image" id="modalImg">
+        <h3 id="modalTitle">Project Title</h3>
+        <p id="modalDesc">Project description...</p>
+        <span id="modalClient">Client: ...</span>
+    </div>
+</div>
+
+<script>
+// Floating neon circles
+const neonContainer = document.getElementById('neonCircles');
+const colors = ['green','cyan','magenta'];
+for(let i=0;i<20;i++){
+    const circle=document.createElement('div');
+    circle.classList.add('neon-circle');
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    if(color!=='green') circle.classList.add(color);
+    const size=Math.random()*60+20;
+    circle.style.width=`${size}px`;
+    circle.style.height=`${size}px`;
+    circle.style.left=`${Math.random()*100}%`;
+    circle.style.animationDuration=`${Math.random()*20+20}s`;
+    circle.style.animationDelay=`${Math.random()*10}s`;
+    neonContainer.appendChild(circle);
+}
+
+// Category filter
+const categoryButtons=document.querySelectorAll('.category-btn');
+const portfolioCards=document.querySelectorAll('.portfolio-card');
+
+categoryButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        categoryButtons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const category=btn.getAttribute('data-category');
+        portfolioCards.forEach(card=>{
+            if(category==='all'||card.getAttribute('data-category')===category){
+                card.style.display='block';
+                card.style.opacity=0;
+                setTimeout(()=>{ card.style.opacity=1; },50);
+            } else card.style.display='none';
+        });
+    });
+});
+
+// Modal
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+const modalTitle=document.getElementById('modalTitle');
+const modalDesc=document.getElementById('modalDesc');
+const modalClient=document.getElementById('modalClient');
+const closeModal=document.getElementById('closeModal');
+const prevProject=document.getElementById('prevProject');
+const nextProject=document.getElementById('nextProject');
+
+let currentIndex=0;
+let visibleCards=Array.from(portfolioCards);
+
+function openModal(index){
+    const card=visibleCards[index];
+    modalImg.src=card.querySelector('img').src;
+    modalTitle.textContent=card.querySelector('h3').textContent;
+    modalDesc.textContent=card.querySelector('p').textContent;
+    modalClient.textContent=card.querySelector('span').textContent;
+    modal.classList.add('active');
+    currentIndex=index;
+}
+
+portfolioCards.forEach((card,index)=>{
+    card.addEventListener('click',()=>{
+        const activeCategory=document.querySelector('.category-btn.active').getAttribute('data-category');
+        visibleCards=Array.from(portfolioCards).filter(c=>activeCategory==='all'||c.getAttribute('data-category')===activeCategory);
+        const newIndex=visibleCards.indexOf(card);
+        openModal(newIndex);
+    });
+});
+
+closeModal.addEventListener('click',()=>modal.classList.remove('active'));
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('active'); });
+
+prevProject.addEventListener('click',()=>{ currentIndex=(currentIndex-1+visibleCards.length)%visibleCards.length; openModal(currentIndex); });
+nextProject.addEventListener('click',()=>{ currentIndex=(currentIndex+1)%visibleCards.length; openModal(currentIndex); });
+
+
+// keyboard navigation
+document.addEventListener('keydown', (e)=>{
+    if(!modal.classList.contains('active')) return;
+    if(e.key==='ArrowLeft') prevProject.click();
+    if(e.key==='ArrowRight') nextProject.click();
+    if(e.key==='Escape') closeModal.click();
+});
+
+</script>
+  <!-- Neon Cursor -->
+<div id="neon-dot" style="
+position:fixed;
+top:0;
+left:0;
+width:8px;
+height:8px;
+background:#00ff0d;
+border-radius:50%;
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+box-shadow:0 0 6px #00ff0d,0 0 12px #00ff0d,0 0 20px #00ff0d;
+"></div>
+
+<div id="neon-shadow" style="
+position:fixed;
+top:0;
+left:0;
+width:30px;
+height:30px;
+background:rgba(0,255,13,0.25);
+border-radius:50%;
+filter:blur(6px);
+pointer-events:none;
+z-index:9998;
+transform:translate(-50%,-50%);
+"></div>
+
+<script>
+const dot = document.getElementById('neon-dot');
+const shadow = document.getElementById('neon-shadow');
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let shadowX = mouseX;
+let shadowY = mouseY;
+
+document.body.style.cursor = "none";
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animate() {
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+
+    shadowX += (mouseX - shadowX) * 0.08;
+    shadowY += (mouseY - shadowY) * 0.08;
+
+    shadow.style.left = shadowX + "px";
+    shadow.style.top = shadowY + "px";
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>
